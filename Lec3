@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+WORKDIR /github/workspace
+COPY .github/scripts/frequency.py /usr/local/bin/frequency.py
+COPY .github/scripts/update_readme.sh /usr/local/bin/update_readme.sh
+COPY .github/scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/*.sh
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
